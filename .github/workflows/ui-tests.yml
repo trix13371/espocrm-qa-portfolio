@@ -1,0 +1,40 @@
+name: EspoCRM UI regression
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+          cache: pip
+      - name: Install test dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Start the isolated CRM
+        run: docker compose up -d --wait --wait-timeout 300
+      - name: Prepare local QA users
+        run: python scripts/seed_lab.py
+      - name: Execute UI regression
+        run: python -m pytest -q --junitxml=reports/ui-junit.xml
+      - name: Publish JUnit results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-junit-results
+          path: reports/ui-junit.xml
+          if-no-files-found: warn
+      - name: Stop the QA containers
+        if: always()
+        run: docker compose stop
