@@ -14,6 +14,7 @@ def lab_ready():
         settings = admin.request("GET", "Settings")
         assert settings["version"] == "10.0.11", "Use the version pinned in compose.yaml"
         assert settings["dateFormat"] == "DD.MM.YYYY", "Tests expect the documented date format"
+        assert settings["aclAllowDeleteCreated"] is False, "This lab disables the creator deletion exception"
         for username, level in (("sales_a", "own"), ("sales_b", "own"), ("sales_lead", "team")):
             client = CrmClient(username, user_password())
             try:
@@ -21,6 +22,7 @@ def lab_ready():
                 assert data["user"]["userName"] == username
                 acl = data["acl"]["table"]["Lead"]
                 assert acl["read"] == acl["edit"] == level
+                assert acl["delete"] == "no"
             finally:
                 client.close()
     finally:
@@ -32,7 +34,7 @@ def browser_context_args(browser_context_args):
     return {**browser_context_args, "viewport": {"width": 1440, "height": 1000}, "locale": "en-US"}
 
 
-@pytest.fixture(autouse=True)
+@pytest.fixture
 def configure_waits(page):
     page.set_default_timeout(15000)
     page.set_default_navigation_timeout(30000)
@@ -45,7 +47,7 @@ def unique_name():
 
 
 @pytest.fixture
-def ui(page):
+def ui(page, configure_waits):
     return SalesUI(page, local_base_url())
 
 

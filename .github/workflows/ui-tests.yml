@@ -28,12 +28,23 @@ jobs:
         run: python scripts/seed_lab.py
       - name: Execute UI regression
         run: python -m pytest -q --junitxml=reports/ui-junit.xml
+      - name: Capture safe browser access diagnostics
+        run: python scripts/capture_access_diagnostic.py --output-dir reports/access-diagnostic
       - name: Publish JUnit results
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: ui-junit-results
           path: reports/ui-junit.xml
+          if-no-files-found: warn
+      - name: Publish allowlisted diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: access-diagnostic
+          path: |
+            reports/access-diagnostic/access-diagnostic.json
+            reports/access-diagnostic/access-diagnostic-403.png
           if-no-files-found: warn
       - name: Stop the QA containers
         if: always()
