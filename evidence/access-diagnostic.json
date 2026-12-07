@@ -1,0 +1,26 @@
+{
+  "captured_at_utc": "2026-12-07T11:20:40.755284+00:00",
+  "product": "EspoCRM 10.0.11",
+  "browser": "Chromium 156.0.8078.4",
+  "capture_method": "Chromium DevTools Protocol Network.responseReceived",
+  "record_id": "6b169685eda04a38b",
+  "actor": "sales_b",
+  "owner": "sales_a",
+  "method": "GET",
+  "network": [
+    {
+      "path": "/api/v1/Lead/6b169685eda04a38b",
+      "status": 403,
+      "mime_type": "application/json"
+    }
+  ],
+  "controls": {
+    "owner": 200,
+    "other_manager": 403,
+    "anonymous": 401,
+    "missing_record_as_owner": 404
+  },
+  "response_body_bytes": 0,
+  "private_email_visible": false,
+  "conclusion": "Expected role-based denial; not a product defect"
+}
