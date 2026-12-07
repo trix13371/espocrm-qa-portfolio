@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-07",
+  "source": "pytest JUnit: reports/growth-2026-12-07.xml",
+  "command": "python -m pytest -q --junitxml=reports/growth-2026-12-07.xml --tb=short",
+  "tests": 37,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "duration_seconds": 48.366,
+  "suites_timestamp": [
+    "2026-12-07T14:19:00.566476+03:00"
+  ],
+  "cases": [
+    {
+      "module": "tests.test_access_api",
+      "name": "test_read_access_matches_own_and_team_levels[sales_a-sales_a]"
+    },
+    {
+      "module": "tests.test_access_api",
+      "name": "test_read_access_matches_own_and_team_levels[sales_a-sales_b]"
+    },
+    {
+      "module": "tests.test_access_api",
+      "name": "test_read_access_matches_own_and_team_levels[sales_a-sales_lead]"
+    },
+    {
+      "module": "tests.test_access_api",
+      "name": "test_read_access_matches_own_and_team_levels[sales_b-sales_a]"
+    },
+    {
+      "module": "tests.test_access_api",
+      "name": "test_read_access_matches_own_and_team_levels[sales_b-sales_b]"
+    },
+    {
+      "module": "tests.test_access_api",
+      "name": "test_read_access_matches_own_and_team_levels[sales_b-sales_lead]"
+    },
+    {
+      "module": "tests.test_access_api",
+      "name": "test_update_permission_and_stored_state[sales_a-sales_a]"
+    },
+    {
+      "module": "tests.test_access_api",
+      "name": "test_update_permission_and_stored_state[sales_a-sales_b]"
+    },
+    {
+      "module": "tests.test_access_api",
+      "name": "test_update_permission_and_stored_state[sales_a-sales_lead]"
+    },
+    {
+      "module": "tests.test_access_api",
+      "name": "test_update_permission_and_stored_state[sales_b-sales_a]"
+    },
+    {
+      "module": "tests.test_access_api",
+      "name": "test_update_permission_and_stored_state[sales_b-sales_b]"
+    },
+    {
+      "module": "tests.test_access_api",
+      "name": "test_update_permission_and_stored_state[sales_b-sales_lead]"
+    },
+    {
+      "module": "tests.test_access_api",
+      "name": "test_delete_is_denied_even_to_creator_when_exception_disabled[sales_a-sales_a]"
+    },
+    {
+      "module": "tests.test_access_api",
+      "name": "test_delete_is_denied_even_to_creator_when_exception_disabled[sales_a-sales_b]"
+    },
+    {
+      "module": "tests.test_access_api",
+      "name": "test_delete_is_denied_even_to_creator_when_exception_disabled[sales_a-sales_lead]"
+    },
+    {
+      "module": "tests.test_access_api",
+      "name": "test_delete_is_denied_even_to_creator_when_exception_disabled[sales_b-sales_a]"
+    },
+    {
+      "module": "tests.test_access_api",
+      "name": "test_delete_is_denied_even_to_creator_when_exception_disabled[sales_b-sales_b]"
+    },
+    {
+      "module": "tests.test_access_api",
+      "name": "test_delete_is_denied_even_to_creator_when_exception_disabled[sales_b-sales_lead]"
+    },
+    {
+      "module": "tests.test_access_api",
+      "name": "test_manager_cannot_read_administrative_roles[sales_a]"
+    },
+    {
+      "module": "tests.test_access_api",
+      "name": "test_manager_cannot_read_administrative_roles[sales_b]"
+    },
+    {
+      "module": "tests.test_access_api",
+      "name": "test_anonymous_request_is_rejected"
+    },
+    {
+      "module": "tests.test_remaining_ui",
+      "name": "test_change_phone_and_status_survives_reload[chromium]"
+    },
+    {
+      "module": "tests.test_remaining_ui",
+      "name": "test_cancel_conversion_does_not_create_related_records[chromium]"
+    },
+    {
+      "module": "tests.test_remaining_ui",
+      "name": "test_closed_lost_stage_survives_reload[chromium]"
+    },
+    {
+      "module": "tests.test_remaining_ui",
+      "name": "test_manager_cannot_open_administration[chromium]"
+    },
+    {
+      "module": "tests.test_sales_ui",
+      "name": "test_login_logout[chromium]"
+    },
+    {
+      "module": "tests.test_sales_ui",
+      "name": "test_wrong_password_is_rejected[chromium]"
+    },
+    {
+      "module": "tests.test_sales_ui",
+      "name": "test_create_lead_and_reload[chromium]"
+    },
+    {
+      "module": "tests.test_sales_ui",
+      "name": "test_empty_name_is_rejected[chromium]"
+    },
+    {
+      "module": "tests.test_sales_ui",
+      "name": "test_invalid_email_is_rejected[chromium]"
+    },
+    {
+      "module": "tests.test_sales_ui",
+      "name": "test_cancel_keeps_previous_value[chromium]"
+    },
+    {
+      "module": "tests.test_sales_ui",
+      "name": "test_rejected_edit_does_not_partially_save[chromium]"
+    },
+    {
+      "module": "tests.test_sales_ui",
+      "name": "test_conversion_preserves_customer_data[chromium]"
+    },
+    {
+      "module": "tests.test_sales_ui",
+      "name": "test_change_opportunity_stage[chromium]"
+    },
+    {
+      "module": "tests.test_sales_ui",
+      "name": "test_other_salesperson_cannot_read_lead[chromium]"
+    },
+    {
+      "module": "tests.test_sales_ui",
+      "name": "test_team_lead_can_read_team_record[chromium]"
+    },
+    {
+      "module": "tests.test_sales_ui",
+      "name": "test_find_lead_in_list[chromium]"
+    }
+  ]
+}
