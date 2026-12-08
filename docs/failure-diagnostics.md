@@ -23,7 +23,7 @@ python scripts/verify_failure_capture.py
 
 Два малых теста экспорта используют секрет-маркер в network, DOM, source, введённом значении, result/error и storage state. Маркер должен отсутствовать в экспортируемом ZIP. Сначала проверка падала на простом копировании ZIP; после allowlist-экспорта прошла. Покрыты имена поля кадра file (trace v10) и sha1 (предыдущий формат).
 
-Локально 8 декабря 2026: полный основной набор — **39 passed in 51.12s** (16 UI, 21 API, 2 проверки экспорта); smoke Firefox — **5 passed in 21.34s**. Offline capture выполнен отдельно и не прибавляется к passed продуктового набора. Актуальные результаты каждого CI сохраняются в JUnit/HTML.
+Локально 8 декабря 2026: полный основной набор - **39 passed in 51.12s** (16 UI, 21 API, 2 проверки экспорта); smoke Firefox - **5 passed in 21.34s**. Offline capture выполнен отдельно и не прибавляется к passed продуктового набора. Актуальные результаты каждого CI сохраняются в JUnit/HTML.
 
 ```bash
 python -m playwright install chromium firefox
