@@ -16,6 +16,7 @@
 4. [UI-регрессия](tests/test_sales_ui.py), [дополнительные UI-проверки](tests/test_remaining_ui.py) и [Page Object](pages/sales.py).
 5. [REST API: матрица ролей и сохранность данных](docs/access-api.md).
 6. [Диагностика 403 через Chromium DevTools Protocol](docs/access-diagnostic.md), [JSON и снимки](evidence/README.md).
+7. [Диагностика падений CI](docs/failure-diagnostics.md): сокращённые trace, HTML-отчёты, ожидаемый offline failure и smoke Firefox.
 
 Стек: Python, pytest, requests, Playwright, Chromium DevTools Protocol, Docker Compose, MariaDB. В UI-тестах API готовит записи и проверяет конфигурацию. Отдельный API-набор проверяет серверные права и сохранность данных непосредственно через HTTP.
 
@@ -53,7 +54,7 @@ python -m venv .venv
 
 ## Диагностика
 
-При ошибке сохраняются trace и screenshot в test-results, JUnit в reports. Папки исключены из Git: trace может содержать локальные тестовые пароли и сессионные данные. Просмотр: `python -m playwright show-trace <путь-к-trace.zip>`. Не публиковать сырой trace или HTTP-заголовки.
+При ошибке сохраняются сырой trace и screenshot в test-results, JUnit/HTML в reports. Папки исключены из Git: сырой trace может содержать локальные тестовые пароли и сессионные данные. Просмотр: `python -m playwright show-trace <путь-к-trace.zip>`. CI публикует только [сокращённые диагностические trace](docs/failure-diagnostics.md), исключающие auth/network/DOM/source/input values; сырой trace и HTTP-заголовки не загружаются.
 
 У каждого UI-теста новый browser context и уникальные имена. Временные записи UI-автотестов остаются в выделенной учебной БД для последующего просмотра; не запускать набор на рабочей CRM. Перезапуск не сбрасывает данные.
 
